@@ -22,16 +22,19 @@ Se midió el tiempo de respuesta de una consulta analítica pesada utilizando 5M
 
 1. **Levantar el Data Warehouse:**
    ```bash
-   docker compose up -d```
+   docker compose up -d
+   ```
 
    Esto levantará MySQL en el puerto 3307 y ejecutará automáticamente init.sql para crear las dimensiones, la tabla de hechos y los índices.
 
 3. Instalar dependencias:
 
  ```bash
-pip install -r requirements.txt```
+pip install -r requirements.txt
+```
 
 
 4. Ejecutar el Pipeline ETL:
-```Bash
-python etl_migracion.py```
+```bash
+python etl_migracion.py
+```
