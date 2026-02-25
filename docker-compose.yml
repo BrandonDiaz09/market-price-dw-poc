@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mysql-dw:
+    image: mysql:8.0
+    container_name: dw_mysql_poc
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: sg381xprZvSk
+      MYSQL_DATABASE: market_price_dw
+      MYSQL_USER: dw_admin
+      MYSQL_PASSWORD: dw_password
+    ports:
+      # Mapeamos al puerto 3307 de tu máquina para evitar conflictos con otras bases de datos
+      - "3307:3306"
+    volumes:
+      # Esto lee el archivo init.sql y crea las tablas automáticamente al encender
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --default-authentication-plugin=mysql_native_password
